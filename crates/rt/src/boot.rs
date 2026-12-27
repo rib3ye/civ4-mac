@@ -13,7 +13,7 @@ pub fn boot(tables: &[&[(u32, GuestFn)]]) { unsafe {
     let cl = "\"C:\\Civ4\\Beyond the Sword\\Civ4BeyondSword.exe\""; let py = args.iter().position(|a| a == "--py").map(|i| args[i + 1].clone());
     let extra: Vec<String> = if py.is_some() { vec![] } else { args }; let cl = format!("{cl} {}", extra.join(" ")); let cl = cl.trim_end();
     if !user::headless() && py.is_none() { if std::env::var("CIV4_HIDDEN").is_ok() { sdl::SDL_SetHint(c"SDL_MAC_BACKGROUND_APP".as_ptr(), c"1".as_ptr()); } assert!(sdl::SDL_Init(0x30), "SDL failed to start"); user::menu() }
-    awake(); if py.is_none() { warm::start(gen.clone(), files::fsys().user.clone()) }
+    awake(); if py.is_none() { warm::start(gen.clone(), files::fsys().user.clone()); buttons::prepare(&gen); small::prepare(&gen); ground::prepare(&gen) }
     gil::acquire(); kernel::k().cmdline = text::newa(cl); kernel::k().cmdline_w = text::neww(cl);
     let t = std::thread::Builder::new().name("game".into()).stack_size(1 << 30).spawn(move || { crash::thread(); let mut c = loader::boot_cpu(1, 0x80_0000); let c = &mut *c;
         if let Some(src) = py { let ex = |m: &str, n: &str| loader::ld().find(m).unwrap().exports[n]; loader::start(c, "python24.dll"); c.invoke(ex("python24.dll", "Py_Initialize"), &[]); let p = text::newa(&src); let r = c.invoke(ex("python24.dll", "PyRun_SimpleString"), &[p]); eprintln!("PyRun = {r}"); std::process::exit(r as i32) }

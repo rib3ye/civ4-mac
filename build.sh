@@ -48,7 +48,9 @@ say "2/5  Adding the new buttons and icons"
 [ -x gen/venv/bin/python ] || { mkdir -p gen; quiet python3 -m venv gen/venv; quiet gen/venv/bin/pip install --disable-pip-version-check numpy; }
 rm -rf game/run; cp -cR "$ORIG" game/run 2>/dev/null || { rm -rf game/run; cp -R "$ORIG" game/run; }; chmod -R u+w game/run
 quiet gen/venv/bin/python tools/buttons.py game/run
+quiet gen/venv/bin/python tools/textsize.py game/run
 [ -f gen/icons.png ] || quiet gen/venv/bin/python tools/icons.py "$ORIG/Assets/Art/Interface/Symbols/Vertical_Symbols.dds" gen/icons.png
+[ gen/small.bin -nt tools/larger.py ] && [ gen/buttons.bin -nt tools/larger.py ] || quiet gen/venv/bin/python tools/larger.py "$ORIG" gen
 
 say "3/5  Translating the Windows program to Rust"
 quiet cargo build --release --locked -p recomp -p shaders
@@ -64,7 +66,7 @@ A="gen/new/$APP"; C="$A/Contents"; rm -rf gen/new; mkdir -p "$C/MacOS" "$C/Frame
 cp gen/target/release/civ4 "$C/MacOS/Civ4"; cp -L "$SDL" "$C/Frameworks/"; chmod u+w "$C/Frameworks/libSDL3.0.dylib"
 install_name_tool -change "$SDL" @executable_path/../Frameworks/libSDL3.0.dylib "$C/MacOS/Civ4" 2>> "$LOG"
 install_name_tool -id @executable_path/../Frameworks/libSDL3.0.dylib "$C/Frameworks/libSDL3.0.dylib" 2>> "$LOG"
-cp gen/manifest.tsv gen/shaders.txt "$C/Resources/gen/"; cp -R gen/images "$C/Resources/gen/images"; mv game/run "$C/Resources/Civ4"
+cp gen/manifest.tsv gen/shaders.txt gen/small.bin gen/buttons.bin "$C/Resources/gen/"; cp -R gen/images "$C/Resources/gen/images"; mv game/run "$C/Resources/Civ4"
 I=gen/icon.iconset; rm -rf $I; mkdir -p $I; quiet sips -s format png "$ORIG/Beyond the Sword/Assets/res/Civ4BtS.ico" --out $I/src.png
 for s in 16 32 128 256 512; do quiet sips -z $s $s $I/src.png --out $I/icon_${s}x$s.png; quiet sips -z $((s*2)) $((s*2)) $I/src.png --out $I/icon_${s}x$s@2x.png; done
 rm $I/src.png; quiet iconutil -c icns $I -o "$C/Resources/icon.icns"; cp tools/Info.plist "$C/Info.plist"

@@ -12,6 +12,9 @@ static float rcp_(float x){ return x==0?FLT_MAX:1/x; } static float rsq_(float x
 static float4 nrm_(float4 v){ return v*rsq_(dot(v.xyz,v.xyz)); } static float pow_(float a,float b){ a=abs(a); return a==0?(b==0?1.0:0.0):pow(a,b); } static float log_(float x){ x=abs(x); return x==0?-FLT_MAX:log2(x); }
 static float4 lit_(float4 s){ float p=clamp(s.w,-127.9961f,127.9961f); return float4(1,max(s.x,0.f),s.x>0&&s.y>0?pow_(s.y,p):0,1); }
 "#;
+/// The text every effect begins with. It must stay as it is, or the list of known effects (gen/shaders.txt) no longer fits and each of them stops the picture at its first use.
+pub fn prelude() -> String { if stretch() { PRELUDE.to_string() + STRETCH } else { PRELUDE.into() } }
+const STRETCH: &str = "static float4 stretch_(float l, float4 c){ float y=.2+.8*dot(c.rgb,float3(.3,.59,.11)); return float4(y*(l>-.4?float3(.6):l>-1?float3(.2,1,.2):l>-1.6?float3(1,1,.1):l>-2.3?float3(1,.55,0):l>-3.2?float3(1,0,0):float3(1,0,1)),c.a); }\n";
 pub fn vout(v: &Var) -> String { format!("struct V {{ float4 pos [[position, invariant]]; float4 d0 [[user(d0)]]; float4 d1 [[user(d1)]]; float4 t0 [[user(t0)]]; float4 t1 [[user(t1)]]; float4 t2 [[user(t2)]]; float4 t3 [[user(t3)]]; float4 t4 [[user(t4)]]; float4 t5 [[user(t5)]]; float4 t6 [[user(t6)]]; float4 t7 [[user(t7)]]; float4 e0 [[user(e0)]]; float4 e1 [[user(e1)]]; float4 e2 [[user(e2)]]; float4 e3 [[user(e3)]]; float fog [[user(fg)]]; {}{} }};\n", if v.point { "float psize [[point_size]];" } else { "" }, if v.clip > 0 { format!("float clip [[clip_distance]][{}];", v.clip) } else { String::new() }) }
 pub const VINIT: &str = "V o; o.pos=float4(0,0,0,1); o.d0=1; o.d1=0; o.t0=o.t1=o.t2=o.t3=o.t4=o.t5=o.t6=o.t7=float4(0,0,0,1); o.e0=o.e1=o.e2=o.e3=0; o.fog=1; float psz=u.ps;\n";
 /// Pixel centres differ by half a pixel between the two APIs; clip planes are given in clip space here.
@@ -21,7 +24,9 @@ pub fn pend(v: &Var) -> String { let mut s = String::new();
     if v.afunc > 1 || v.afunc == 0 && false { s += "{float a=round(saturate(c.a)*255);"; match v.afunc { 2 => s += "if(!(a<u.aref))", 3 => s += "if(!(a==u.aref))", 4 => s += "if(!(a<=u.aref))", 5 => s += "if(!(a>u.aref))", 6 => s += "if(!(a!=u.aref))", 7 => s += "if(!(a>=u.aref))", _ => s += "if(false)" } s += "discard_fragment();}\n" } else if v.afunc == 1 { s += "discard_fragment();\n" }
     if v.fog != 0 { let d = if v.fog & 8 != 0 { "(1/in.pos.w)" } else { "in.pos.z" }; let f = match v.fog & 7 { 1 => "in.fog".into(), 2 => format!("exp(-{d}*u.fd)"), 3 => format!("exp(-({d}*u.fd)*({d}*u.fd))"), _ => format!("(u.fe-{d})/(u.fe-u.fs)") }; let _ = writeln!(s, "c.rgb=mix(u.fogc.rgb,c.rgb,saturate({f}));"); } s }
 pub fn texdecl(n: usize, t: u8) -> String { format!(",{}<float> T{n} [[texture({n})]],sampler S{n} [[sampler({n})]]", match t { 3 => "texturecube", 4 => "texture3d", _ => "texture2d" }) }
-pub fn sample(n: usize, t: u8, uv: &str, how: &str) -> String { format!("T{n}.sample(S{n},({uv}).{}{how})", if t == 2 || t == 0 { "xy" } else { "xyz" }) }
+/// `CIV4_STRETCH=1`, to find what is blurry: every surface in a color for how many dots of the screen one dot of its texture covers: gray up to 1.3, green to 2, yellow to 3, orange to 5, red to 9, violet beyond.
+pub fn stretch() -> bool { static S: std::sync::OnceLock<bool> = std::sync::OnceLock::new(); *S.get_or_init(|| std::env::var("CIV4_STRETCH").is_ok_and(|v| v == "1")) }
+pub fn sample(n: usize, t: u8, uv: &str, how: &str) -> String { let s = format!("T{n}.sample(S{n},({uv}).{}{how})", if t == 2 || t == 0 { "xy" } else { "xyz" }); if n == 0 && (t == 2 || t == 0) && stretch() { format!("stretch_(T{n}.calculate_unclamped_lod(S{n},({uv}).xy),{s})") } else { s } }
 fn field(u: u32, i: u32) -> String { match (u, i) { (0, _) | (9, _) => "pos".into(), (10, 0) => "d0".into(), (10, 1) => "d1".into(), (5, 0..=7) => format!("t{i}"), (11, _) => "fog".into(), (4, _) => "psz".into(), (6, _) => "e0".into(), (7, _) => "e1".into(), (3, _) => "e2".into(), _ => "e3".into() } }
 pub struct Ins { pub op: u32, pub ctl: u32, pub co: bool, pub pred: bool, pub a: Vec<u32> }
 pub fn decode(code: &[u32]) -> Vec<Ins> {
@@ -108,7 +113,7 @@ pub fn translate(code: &[u32], v: &Var) -> String {
         t.put(d, e, &pred, co);
     }
     // assemble
-    let mut o = String::from(PRELUDE); let regs: Vec<String> = t.regs.iter().cloned().collect(); let loc = |x: &str| regs.iter().any(|r| r == x); let mut decl = String::new(); for r in &regs { if r.starts_with(['r', 'q']) { let _ = writeln!(decl, "float4 {r}=0;"); } else if r.starts_with("bool") { let _ = writeln!(decl, "{r};"); } } for r in &t.ints { let _ = writeln!(decl, "int4 {r}=0;"); }
+    let mut o = prelude(); let regs: Vec<String> = t.regs.iter().cloned().collect(); let loc = |x: &str| regs.iter().any(|r| r == x); let mut decl = String::new(); for r in &regs { if r.starts_with(['r', 'q']) { let _ = writeln!(decl, "float4 {r}=0;"); } else if r.starts_with("bool") { let _ = writeln!(decl, "{r};"); } } for r in &t.ints { let _ = writeln!(decl, "int4 {r}=0;"); }
     let ii = if t.o.contains("ui[") || !idef.is_empty() { "int4 ui[16];for(int q=0;q<16;q++)ui[q]=u.i[q];uint ub=u.b;\n" } else { "" }; let body = if ii.is_empty() { t.o.clone() } else { t.o.replace("u.i[", "ui[").replace("u.b>>", "ub>>") };
     if vs {
         o += &vout(v); o += "struct I {"; for (r, _, _) in &inf.inputs { match v.inp[*r as usize & 15] { 0 => {} k => { let _ = write!(o, "{} v{r} [[attribute({r})]];", ["", "float4", "uint4", "int4"][k as usize]); } } } let any = inf.inputs.iter().any(|r| v.inp[r.0 as usize & 15] != 0);

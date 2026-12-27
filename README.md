@@ -18,13 +18,23 @@ Turns the Windows version of *Civilization IV: Beyond the Sword* you bought on [
 
 You get `Civilization IV.app`. Needs an M1 or newer, [Homebrew](https://brew.sh) and 15 GB of free space. Building takes 20 to 40 minutes.
 
+To update later: `git pull`, then `./build.sh` again. Your saves stay.
+
 ## What's new compared to the Windows game
+
+![The game on a Retina screen](docs/pictures/map.jpg)
 
 - **Move all:** one button sends every unit of a type to one place.
 - **Upgrade all:** one button upgrades every unit of a type and shows the price first.
-- **The original Civ IV soundtrack** is back: Baba Yetu in the menu, the original's Classical age music, shorter silences between songs.
+
+  ![The Move all and Upgrade all buttons](docs/pictures/buttons.jpg)
+- **Text size:** Normal, 110, 120 or 130 %, for the whole interface: text, buttons, icons and panels. Press Command and + or −, or go to Options, Graphics.
+
+  ![The same city screen at normal size and at 130 %](docs/pictures/textsize.jpg)
 - **Sharp on Retina screens:** text, map, map icons and globe view. Command+P switches it off and on.
+- **The original Civ IV soundtrack** is back: Baba Yetu in the menu, the original's Classical age music, shorter silences between songs.
 - **Faster:** other civs' turns no longer freeze the screen, and the city screen opens quicker.
+- **Plays well with other apps:** macOS Game Mode stays off, so music or a call in another app keeps running smoothly.
 
 ## Good to know
 
