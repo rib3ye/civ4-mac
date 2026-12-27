@@ -32,4 +32,4 @@ You get `Civilization IV.app`. Needs an M1 or newer, [Homebrew](https://brew.sh)
 - Bundled mods and LAN games work. Internet games (GameSpy is gone) and voice chat don't.
 - Saves are in `~/Library/Application Support/Civ4Mac`.
 
-Not affiliated with Firaxis, 2K or GOG.
+[MIT license](LICENSE) for the code in this repo. It does not cover the game or the app you build from it, so please don't share that app. Not affiliated with Firaxis, 2K or GOG.
