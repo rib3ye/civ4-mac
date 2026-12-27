@@ -1,0 +1,7 @@
+[package]
+name = "interp"
+version = "0.1.0"
+edition = "2021"
+[dependencies]
+x86 = { path = "../x86" }
+iced-x86 = "1.21"

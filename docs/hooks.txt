@@ -1,0 +1,166 @@
+Calls to these functions of the rules library always go through the table of functions, so that the runtime can stand in front of them
+(crates/rt/src/slice.rs).
+693e00 civ4beyondsword.exe search for a way
+6940b0 civ4beyondsword.exe next place in that search
+68b350 civ4beyondsword.exe write into a packed file (a save)
+4d06a0 civ4beyondsword.exe the help text of a button (hint.rs)
+57b840 civ4beyondsword.exe show a question window (popup.rs)
+414e60 civ4beyondsword.exe once per picture (popup.rs)
+84dc58 civ4beyondsword.exe scroll a list (popup.rs)
+7944fd civ4beyondsword.exe place of a part of a window (popup.rs)
+7943a0 civ4beyondsword.exe does the mouse touch a part (popup.rs)
+4694e0 civ4beyondsword.exe keep the picture of the world up to date (globe.rs)
+45a290 civ4beyondsword.exe build the look of changed cities (city.rs)
+45a260 civ4beyondsword.exe build the look of changed squares of the map (city.rs)
+6ad9d0 civ4beyondsword.exe save a picture to a file (still.rs)
+4c18e0 civ4beyondsword.exe what the figures of a unit do next (units.rs)
+4c14d0 civ4beyondsword.exe a list of movements goes away (units.rs)
+4c15c0 civ4beyondsword.exe movements get new lengths (units.rs)
+4c1640 civ4beyondsword.exe how long all movements take (units.rs)
+4c1690 civ4beyondsword.exe a movement is added (units.rs)
+4c16c0 civ4beyondsword.exe all movements go to their ends (units.rs)
+4c17c0 civ4beyondsword.exe a movement is added (units.rs)
+4c1820 civ4beyondsword.exe a movement is added (units.rs)
+4c1880 civ4beyondsword.exe a movement is added (units.rs)
+4c1a00 civ4beyondsword.exe where a figure will be at a time (units.rs)
+4c1af0 civ4beyondsword.exe where a figure will be at the end (units.rs)
+4c1b80 civ4beyondsword.exe which way a figure will look at the end (units.rs)
+1011f950 cvgamecoredll.dll set the name of a leader (name.rs)
+13421100 cvgamecoredll.dll@the road to war set the name of a leader (name.rs)
+13923d60 cvgamecoredll.dll@rhye's and fall of civilization set the name of a leader (name.rs)
+10075d40 cvgamecoredll.dll update
+10075820 cvgamecoredll.dll do_turn
+10063b30 cvgamecoredll.dll war
+10063c00 cvgamecoredll.dll moves
+10063d60 cvgamecoredll.dll timers
+10069370 cvgamecoredll.dll turn_timer
+10159fc0 cvgamecoredll.dll verify
+101220d0 cvgamecoredll.dll sight
+10061720 cvgamecoredll.dll groups
+10144760 cvgamecoredll.dll player_groups
+10186fc0 cvgamecoredll.dll plot_groups
+100bbc40 cvgamecoredll.dll help1
+100b88a0 cvgamecoredll.dll help2
+10026440 cvgamecoredll.dll pause
+10038220 cvgamecoredll.dll pause
+10039820 cvgamecoredll.dll pause
+1005df60 cvgamecoredll.dll pause
+1005df70 cvgamecoredll.dll pause
+10063210 cvgamecoredll.dll pause
+10063540 cvgamecoredll.dll pause
+10064560 cvgamecoredll.dll pause
+10068670 cvgamecoredll.dll pause
+10068a70 cvgamecoredll.dll pause
+10068e60 cvgamecoredll.dll pause
+1006a460 cvgamecoredll.dll pause
+1006ba00 cvgamecoredll.dll pause
+10072b10 cvgamecoredll.dll pause
+100738e0 cvgamecoredll.dll pause
+10076520 cvgamecoredll.dll pause
+100768d0 cvgamecoredll.dll pause
+10121e90 cvgamecoredll.dll pause
+1012c590 cvgamecoredll.dll pause
+1014f970 cvgamecoredll.dll pause
+1015b6d0 cvgamecoredll.dll pause
+10165330 cvgamecoredll.dll pause
+101680d0 cvgamecoredll.dll pause
+101735d0 cvgamecoredll.dll pause
+10175160 cvgamecoredll.dll pause
+1017d8b0 cvgamecoredll.dll pause
+1018dc70 cvgamecoredll.dll pause
+1019edb0 cvgamecoredll.dll pause
+101a11e0 cvgamecoredll.dll pause
+10035070 cvgamecoredll.dll pause
+100269e0 cvgamecoredll.dll pause
+10147ad0 cvgamecoredll.dll pause
+13376e00 cvgamecoredll.dll@the road to war update
+13376830 cvgamecoredll.dll@the road to war do_turn
+13364210 cvgamecoredll.dll@the road to war war
+133642e0 cvgamecoredll.dll@the road to war moves
+13364450 cvgamecoredll.dll@the road to war timers
+1336a020 cvgamecoredll.dll@the road to war turn_timer
+1345c970 cvgamecoredll.dll@the road to war verify
+13423960 cvgamecoredll.dll@the road to war sight
+13361e00 cvgamecoredll.dll@the road to war groups
+134463f0 cvgamecoredll.dll@the road to war player_groups
+13489d90 cvgamecoredll.dll@the road to war plot_groups
+133bccc0 cvgamecoredll.dll@the road to war help1
+133b9930 cvgamecoredll.dll@the road to war help2
+13326a00 cvgamecoredll.dll@the road to war pause
+13338910 cvgamecoredll.dll@the road to war pause
+13339f70 cvgamecoredll.dll@the road to war pause
+1335e610 cvgamecoredll.dll@the road to war pause
+1335e620 cvgamecoredll.dll@the road to war pause
+133638f0 cvgamecoredll.dll@the road to war pause
+13363c20 cvgamecoredll.dll@the road to war pause
+13364c70 cvgamecoredll.dll@the road to war pause
+13369320 cvgamecoredll.dll@the road to war pause
+13369720 cvgamecoredll.dll@the road to war pause
+13369b10 cvgamecoredll.dll@the road to war pause
+1336b0a0 cvgamecoredll.dll@the road to war pause
+1336c7f0 cvgamecoredll.dll@the road to war pause
+13373960 cvgamecoredll.dll@the road to war pause
+13374740 cvgamecoredll.dll@the road to war pause
+13377600 cvgamecoredll.dll@the road to war pause
+133779b0 cvgamecoredll.dll@the road to war pause
+13423720 cvgamecoredll.dll@the road to war pause
+1342e170 cvgamecoredll.dll@the road to war pause
+13451610 cvgamecoredll.dll@the road to war pause
+1345e080 cvgamecoredll.dll@the road to war pause
+13467d30 cvgamecoredll.dll@the road to war pause
+1346ab10 cvgamecoredll.dll@the road to war pause
+134762b0 cvgamecoredll.dll@the road to war pause
+13477eb0 cvgamecoredll.dll@the road to war pause
+13480710 cvgamecoredll.dll@the road to war pause
+13490cb0 cvgamecoredll.dll@the road to war pause
+134a2f00 cvgamecoredll.dll@the road to war pause
+134a52e0 cvgamecoredll.dll@the road to war pause
+133357f0 cvgamecoredll.dll@the road to war pause
+13326f90 cvgamecoredll.dll@the road to war pause
+13449760 cvgamecoredll.dll@the road to war pause
+134900f0 cvgamecoredll.dll@the road to war pause
+13878de0 cvgamecoredll.dll@rhye's and fall of civilization update
+13878760 cvgamecoredll.dll@rhye's and fall of civilization do_turn
+13865e50 cvgamecoredll.dll@rhye's and fall of civilization war
+13865f20 cvgamecoredll.dll@rhye's and fall of civilization moves
+13866090 cvgamecoredll.dll@rhye's and fall of civilization timers
+1386c100 cvgamecoredll.dll@rhye's and fall of civilization turn_timer
+13961c40 cvgamecoredll.dll@rhye's and fall of civilization verify
+13926530 cvgamecoredll.dll@rhye's and fall of civilization sight
+13863a30 cvgamecoredll.dll@rhye's and fall of civilization groups
+1394c3d0 cvgamecoredll.dll@rhye's and fall of civilization player_groups
+1398ff10 cvgamecoredll.dll@rhye's and fall of civilization plot_groups
+138c0620 cvgamecoredll.dll@rhye's and fall of civilization help1
+138bd750 cvgamecoredll.dll@rhye's and fall of civilization help2
+13826950 cvgamecoredll.dll@rhye's and fall of civilization pause
+13839b30 cvgamecoredll.dll@rhye's and fall of civilization pause
+1383b150 cvgamecoredll.dll@rhye's and fall of civilization pause
+138604d0 cvgamecoredll.dll@rhye's and fall of civilization pause
+138604e0 cvgamecoredll.dll@rhye's and fall of civilization pause
+13865530 cvgamecoredll.dll@rhye's and fall of civilization pause
+13865860 cvgamecoredll.dll@rhye's and fall of civilization pause
+13866fd0 cvgamecoredll.dll@rhye's and fall of civilization pause
+1386bc00 cvgamecoredll.dll@rhye's and fall of civilization pause
+1386c000 cvgamecoredll.dll@rhye's and fall of civilization pause
+1386da70 cvgamecoredll.dll@rhye's and fall of civilization pause
+1386f060 cvgamecoredll.dll@rhye's and fall of civilization pause
+13875a40 cvgamecoredll.dll@rhye's and fall of civilization pause
+138767b0 cvgamecoredll.dll@rhye's and fall of civilization pause
+13879710 cvgamecoredll.dll@rhye's and fall of civilization pause
+13879ac0 cvgamecoredll.dll@rhye's and fall of civilization pause
+139262f0 cvgamecoredll.dll@rhye's and fall of civilization pause
+13931780 cvgamecoredll.dll@rhye's and fall of civilization pause
+13946c60 cvgamecoredll.dll@rhye's and fall of civilization pause
+13958e20 cvgamecoredll.dll@rhye's and fall of civilization pause
+139633f0 cvgamecoredll.dll@rhye's and fall of civilization pause
+1396d340 cvgamecoredll.dll@rhye's and fall of civilization pause
+13970540 cvgamecoredll.dll@rhye's and fall of civilization pause
+1397be40 cvgamecoredll.dll@rhye's and fall of civilization pause
+1397d880 cvgamecoredll.dll@rhye's and fall of civilization pause
+13986610 cvgamecoredll.dll@rhye's and fall of civilization pause
+13996eb0 cvgamecoredll.dll@rhye's and fall of civilization pause
+139a8040 cvgamecoredll.dll@rhye's and fall of civilization pause
+139ab1a0 cvgamecoredll.dll@rhye's and fall of civilization pause
+13836ab0 cvgamecoredll.dll@rhye's and fall of civilization pause
+13826ef0 cvgamecoredll.dll@rhye's and fall of civilization pause
+1394f600 cvgamecoredll.dll@rhye's and fall of civilization pause

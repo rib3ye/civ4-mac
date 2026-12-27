@@ -1,0 +1,15 @@
+[package]
+name = "rt"
+version = "0.1.0"
+edition = "2021"
+[dependencies]
+x86 = { path = "../x86" }
+interp = { path = "../interp" }
+libc = "0.2"
+fontdue = "0.9"
+ttf-parser = "0.25"
+skrifa = "0.50"
+ab_glyph_rasterizer = "0.1"
+png = "0.17"
+metal = "0.33"
+objc = "0.2"

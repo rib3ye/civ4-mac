@@ -1,0 +1,8 @@
+[workspace]
+resolver = "2"
+members = ["crates/*"]
+exclude = ["crates/app", "gen"]
+[profile.release]
+opt-level = 2
+debug = 1
+panic = "unwind"

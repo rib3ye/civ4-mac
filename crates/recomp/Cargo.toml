@@ -1,0 +1,9 @@
+[package]
+name = "recomp"
+version = "0.1.0"
+edition = "2021"
+[dependencies]
+iced-x86 = "1.21"
+rayon = "1"
+interp = { path = "../interp" }
+x86 = { path = "../x86" }

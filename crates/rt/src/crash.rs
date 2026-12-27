@@ -1,0 +1,13 @@
+//! When the program hits bad memory: say where, in terms of the original game's code.
+use crate::loader; use x86::*;
+pub static mut CPU: *const Cpu = std::ptr::null();
+/// Return addresses found on the guest stack, newest first.
+pub unsafe fn guest_stack(sp: u32, max: usize) -> Vec<(u32, String)> { let l = loader::ld(); let mut v = vec![]; let mut p = sp & !3; let end = p.saturating_add(0x4000); while p < end && v.len() < max { if !crate::mem::ok(p) { break } let r = rd32(p); if let Some(m) = l.at(r) { if r > m.base + 0x1006 { let b = crate::mem::bytes(r - 6, 6); if b[1] == 0xE8 || b[0] == 0xFF && b[1] & 0x38 == 0x10 || b[3] == 0xFF && b[4] & 0x38 == 0x10 || b[4] == 0xFF && b[5] & 0x38 == 0x10 { v.push((p, format!("{}:{r:x}", m.name))) } } } p += 4 } v }
+pub unsafe fn report() { crate::slice::report(); if CPU.is_null() { return } let c = &*CPU; eprintln!("registers eax {:x} ecx {:x} edx {:x} ebx {:x} esp {:x} ebp {:x} esi {:x} edi {:x} eip {:x}", c.r[0], c.r[1], c.r[2], c.r[3], c.r[4], c.r[5], c.r[6], c.r[7], c.eip); for i in [0, 1, 2, 3, 5, 6, 7] { crate::freed::show(c.r[i]) } for (p, s) in guest_stack(c.r[4], 24) { eprintln!("  [{p:x}] {s}") } }
+extern "C" fn on(sig: i32, info: *mut libc::siginfo_t, _u: *mut libc::c_void) { unsafe { libc::signal(sig, libc::SIG_DFL); let a = (*info).si_addr as usize; if a >= BASE as usize && a < BASE as usize + (1 << 32) { eprintln!("\nCRASH signal {sig} at guest address {:#x}", a - BASE as usize) } else { eprintln!("\nCRASH signal {sig} at host address {a:#x}") } report(); let mut f = [std::ptr::null_mut(); 60]; let n = backtrace(f.as_mut_ptr(), 60); backtrace_symbols_fd(f.as_ptr(), n, 2); if closing() { eprintln!("The game was closing already: harmless."); libc::_exit(0) } libc::_exit(139) } }
+/// The game's own clean-up at the end (0x414050, called at 0x4d6f4c) throws away some managers before the things that still use them, for example when
+/// an arrow is just flying.
+unsafe fn closing() -> bool { !CPU.is_null() && guest_stack((*CPU).r[4], 200).iter().any(|x| x.1 == "civ4beyondsword.exe:4d6f51") }
+pub unsafe fn thread() { let n = 1 << 20; let s = libc::stack_t { ss_sp: libc::mmap(std::ptr::null_mut(), n, 3, libc::MAP_PRIVATE | libc::MAP_ANON, -1, 0), ss_flags: 0, ss_size: n }; libc::sigaltstack(&s, std::ptr::null_mut()); }
+pub unsafe fn init() { let mut sa: libc::sigaction = std::mem::zeroed(); sa.sa_sigaction = on as usize; sa.sa_flags = libc::SA_SIGINFO | libc::SA_ONSTACK; for s in [libc::SIGSEGV, libc::SIGBUS, libc::SIGILL, libc::SIGABRT] { libc::sigaction(s, &sa, std::ptr::null_mut()); } }
+extern "C" { fn backtrace(b: *mut *mut libc::c_void, n: i32) -> i32; fn backtrace_symbols_fd(b: *const *mut libc::c_void, n: i32, fd: i32); }

@@ -1,0 +1,8 @@
+/gog/*
+!/gog/README
+/game/
+/gen/
+/target/
+/build.log
+*.app/
+.DS_Store

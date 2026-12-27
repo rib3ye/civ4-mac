@@ -1,0 +1,10 @@
+[package]
+name = "civ4"
+version = "0.1.0"
+edition = "2021"
+workspace = "../../gen"
+[dependencies]
+rt = { path = "../rt" }
+x86 = { path = "../x86" }
+gen_all = { path = "../../gen/all" }
+libc = "0.2"
