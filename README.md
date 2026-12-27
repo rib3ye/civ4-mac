@@ -25,7 +25,6 @@ You get `Civilization IV.app`. Needs an M1 or newer, [Homebrew](https://brew.sh)
 - **The original Civ IV soundtrack** is back: Baba Yetu in the menu, the original's Classical age music, shorter silences between songs.
 - **Sharp on Retina screens:** text, map, map icons and globe view. Command+P switches it off and on.
 - **Faster:** other civs' turns no longer freeze the screen, and the city screen opens quicker.
-- **Your leader name is remembered** for the next game.
 
 ## Good to know
 
